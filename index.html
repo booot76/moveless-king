@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f0e7">
+  <title>Неподвижный король — шахматный анализ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">♔</div>
+      <div>
+        <p class="eyebrow">РЕТРОАНАЛИЗ</p>
+        <h1>Задача о неподвижном короле</h1>
+      </div>
+      <div class="top-note"><span class="live-dot"></span> Локальный анализ</div>
+    </header>
+
+    <section class="workspace">
+      <div class="board-column">
+        <div class="board-heading">
+          <div><span id="board-caption" class="eyebrow">ПУСТАЯ ДОСКА</span><div id="turn-label" class="turn-label">Выберите поле белого короля</div><div id="board-evaluation" class="board-evaluation hidden"></div></div>
+          <div id="position-badge" class="position-badge">Подготовка</div>
+        </div>
+        <div id="board" class="board" role="grid" aria-label="Шахматная доска"></div>
+        <div class="board-legend">
+          <span><i class="legend-square fixed"></i> Неподвижный король</span>
+        </div>
+      </div>
+
+      <aside class="side-panel">
+        <section class="card setup-card">
+          <div class="card-title-row"><div><span class="eyebrow">НАСТРОЙКА</span><h2>Позиция</h2></div><span class="step-number">01</span></div>
+          <div id="anchor-stage">
+            <p class="stage-hint">Наведите курсор на доску и щёлкните по полю для неподвижного белого короля. После выбора начнётся ретроанализ.</p>
+          </div>
+          <div id="calc-stage" class="hidden" aria-live="polite">
+            <div class="calc-indicator"><span class="spinner"></span><div><strong id="calc-title">Строю таблицу оценок</strong><span id="calc-detail">Ретроанализ всех легальных расстановок для выбранного поля короля.</span></div></div>
+          </div>
+          <div id="pieces-stage" class="hidden">
+            <div class="chosen-anchor">Неподвижный белый король: <strong id="chosen-anchor-square">—</strong></div>
+            <button id="max-position-button" class="secondary-button max-position-button" type="button">Поставить позицию с максимальной оценкой</button>
+            <div class="piece-tray" role="group" aria-label="Фигуры для размещения">
+              <button id="place-queen" class="piece-tool" type="button" aria-pressed="false"><span class="tray-glyph white-glyph">♕</span><span class="piece-tool-copy"><strong>Белый ферзь</strong><small id="queen-placement-status">Не поставлен</small></span></button>
+              <button id="place-black-king" class="piece-tool" type="button" aria-pressed="false"><span class="tray-glyph black-glyph">♚</span><span class="piece-tool-copy"><strong>Чёрный король</strong><small id="black-placement-status">Не поставлен</small></span></button>
+            </div>
+            <p class="stage-hint placement-hint">Выберите фигуру, затем щёлкните по клетке. Чтобы переставить фигуру, выберите её ещё раз.</p>
+            <div class="side-to-move-row">
+              <span>Сторона хода</span>
+              <div class="segmented" role="group" aria-label="Сторона хода">
+                <button id="white-turn" class="segment active" type="button">Белые</button>
+                <button id="black-turn" class="segment" type="button">Чёрные</button>
+              </div>
+            </div>
+            <div id="validation-message" class="validation-message" aria-live="polite"></div>
+            <button id="start-button" class="primary-button" type="button">Проверить и начать игру</button>
+            <button id="new-position-button" class="secondary-button hidden" type="button">Изменить расстановку</button>
+          </div>
+        </section>
+
+        <section class="card evaluation-card">
+          <div class="card-title-row"><div><span class="eyebrow">ОЦЕНКА</span><h2>Положение</h2></div><span class="evaluation-icon">✦</span></div>
+          <div id="evaluation" class="evaluation">Задайте позицию</div>
+          <p id="evaluation-detail" class="evaluation-detail">Оценка появится после проверки расстановки.</p>
+        </section>
+
+        <section class="card moves-card">
+          <div class="card-title-row"><div><span class="eyebrow">ВАРИАНТЫ</span><h2>Возможные ходы</h2></div><div class="moves-tools"><span id="move-count" class="move-count">—</span><button id="undo-button" class="undo-chip" type="button" disabled>↶ Назад</button><button id="mobile-moves-toggle" class="mobile-moves-toggle" type="button" aria-expanded="false">Открыть ходы ⌃</button></div></div>
+          <p id="moves-hint" class="moves-hint">Начните анализ, чтобы увидеть ходы по убыванию оценки.</p>
+          <ol id="moves-list" class="moves-list"></ol>
+        </section>
+
+        <div class="actions-row">
+          <button id="reset-button" class="secondary-button reset-button" type="button">Сначала</button>
+        </div>
+      </aside>
+    </section>
+    <footer class="footer"><span>Белый король остаётся на выбранном поле.</span><span>Все расчёты выполняются в этом браузере.</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
